@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رحّال | خطط رحلتك بذكاء</title>
+<meta name="description" content="رحّال — منصة سياحية عربية لاكتشاف الإمارات والسعودية، بناء خطط السفر، مقارنة المدن، معرفة الطقس، الفنادق والمعالم.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f1e8; --paper:#fffdf9; --ink:#122b35; --muted:#61747c;
+  --teal:#0f766e; --teal2:#14b8a6; --gold:#d9a441; --sand:#efe2cb;
+  --line:rgba(18,43,53,.1); --shadow:0 20px 60px rgba(18,43,53,.12);
+  --radius:28px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Tajawal",sans-serif;color:var(--ink);background:
+radial-gradient(circle at 8% 2%,rgba(20,184,166,.12),transparent 23%),
+radial-gradient(circle at 90% 8%,rgba(217,164,65,.12),transparent 24%),var(--paper)}
+a{text-decoration:none;color:inherit}
+button,input,select{font-family:inherit}
+img{width:100%;display:block}
+.container{width:min(1200px,92%);margin:auto}
+.nav{position:fixed;top:14px;left:0;right:0;z-index:100;width:min(1200px,92%);margin:auto;
+display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-radius:20px;
+background:rgba(255,253,249,.9);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.8);box-shadow:0 14px 40px rgba(18,43,53,.08)}
+.brand{display:flex;align-items:center;gap:10px;font-size:1.35rem;font-weight:800}
+.logo{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;font-size:1.35rem}
+.navlinks{display:flex;gap:20px;color:#3e5962;font-size:.93rem}
+.nav-actions{display:flex;gap:9px;align-items:center}
+.icon-btn,.btn{border:0;cursor:pointer}
+.icon-btn{width:42px;height:42px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.btn{padding:13px 19px;border-radius:15px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-primary{background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;box-shadow:0 12px 26px rgba(15,118,110,.25)}
+.btn-light{background:#fff;border:1px solid var(--line)}
+.hero{min-height:100vh;display:grid;align-items:center;padding:120px 0 70px}
+.hero-wrap{display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center}
+.badge{display:inline-flex;gap:8px;align-items:center;background:#e7faf7;color:var(--teal);padding:8px 13px;border-radius:999px;font-weight:700;font-size:.88rem}
+h1{font-size:clamp(3rem,6vw,6rem);line-height:.98;letter-spacing:-2px;margin:20px 0}
+.hero p{font-size:1.18rem;color:var(--muted);line-height:1.9;max-width:680px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero-media{position:relative;min-height:590px;border-radius:42px;overflow:hidden;box-shadow:var(--shadow);
+background:linear-gradient(to top,rgba(8,38,48,.72),rgba(8,38,48,.05)),url("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1500&q=88") center/cover}
+.hero-overlay{position:absolute;inset:auto 24px 24px 24px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-radius:24px;padding:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{padding:12px;border-left:1px solid var(--line)}.stat:last-child{border-left:0}.stat strong{display:block;font-size:1.15rem}.stat span{color:var(--muted);font-size:.83rem}
+section{padding:86px 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:30px}
+.section-head h2{font-size:clamp(2rem,4vw,3.2rem);margin:8px 0}.section-head p{color:var(--muted);max-width:680px;line-height:1.8;margin:0}
+.country-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.country-card{min-height:440px;border-radius:34px;overflow:hidden;position:relative;box-shadow:var(--shadow);cursor:pointer}
+.country-card:before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(7,30,39,.88),rgba(7,30,39,.05))}
+.country-card .content{position:absolute;bottom:0;padding:28px;color:#fff}.country-card h3{font-size:2.4rem;margin:0 0 8px}.country-card p{color:rgba(255,255,255,.8);line-height:1.7}
+.uae{background:url("https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=1400&q=85") center/cover}
+.ksa{background:url("https://images.unsplash.com/photo-1578895101408-1a36b834405b?auto=format&fit=crop&w=1400&q=85") center/cover}
+.country-switch{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+.pill{padding:11px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:700;cursor:pointer}
+.pill.active{background:var(--ink);color:#fff}
+.country-panel{display:none}.country-panel.active{display:block}
+.quick-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.quick{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 10px 30px rgba(18,43,53,.05)}
+.quick b{display:block;font-size:1.25rem;margin-bottom:5px}.quick span{color:var(--muted);font-size:.85rem}
+.map-card{margin-top:24px;background:linear-gradient(145deg,#fff,#faf6ef);border:1px solid var(--line);border-radius:34px;padding:24px;display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center}
+.map-visual{position:relative;min-height:520px;border-radius:28px;overflow:hidden;background:linear-gradient(145deg,#dff4f1,#eef7f6);border:1px solid var(--line)}
+.country-map{width:100%;height:100%;min-height:520px;display:block}
+.map-shape{fill:#f4ead7;stroke:#b8c8c7;stroke-width:2}
+.map-sea{fill:#cdebea}
+.map-route{fill:none;stroke:var(--teal);stroke-width:3;stroke-dasharray:8 7;opacity:.85}
+.map-marker{cursor:pointer;transition:.2s transform;transform-box:fill-box;transform-origin:center}
+.map-marker:hover{transform:scale(1.1)}
+.map-marker circle{fill:var(--teal);stroke:white;stroke-width:3}
+.map-marker text{font-family:"Tajawal",sans-serif;font-size:17px;font-weight:800;fill:var(--ink)}
+.map-distance{font-family:"Tajawal",sans-serif;font-size:14px;font-weight:700;fill:#45616a}
+.distance-panel{position:absolute;left:18px;top:18px;width:190px;padding:16px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.85);border-radius:18px;box-shadow:0 12px 30px rgba(18,43,53,.12)}
+.distance-panel h4{margin:0 0 10px}
+.distance-item{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.87rem}
+.distance-item:last-child{border-bottom:0}
+.distance-note{font-size:.75rem;color:var(--muted);margin-top:8px;line-height:1.5}
+.map-info h3{font-size:2rem;margin:0 0 12px}.map-info p{line-height:1.8;color:var(--muted)}
+.city-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+.city-tab{padding:10px 16px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:700;cursor:pointer}.city-tab.active{background:var(--teal);color:#fff}
+.landmarks{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 14px 40px rgba(18,43,53,.07);transition:.25s}.card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.card img{height:220px;object-fit:cover}.card-body{padding:20px}.tag{display:inline-flex;background:#e9faf7;color:var(--teal);padding:6px 10px;border-radius:999px;font-size:.78rem;font-weight:700}
+.card h4{font-size:1.32rem;margin:13px 0 8px}.card p{color:var(--muted);line-height:1.7;margin:0 0 15px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.meta span{background:#f6f7f7;border-radius:10px;padding:7px 9px;font-size:.8rem;color:#4e646b}
+.card-actions{display:flex;gap:8px}.card-actions a,.card-actions button{flex:1;padding:10px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:700;cursor:pointer}.ask{background:var(--teal)!important;color:#fff!important}
+.planner{background:var(--bg)}
+.planner-box{background:#fff;border-radius:34px;border:1px solid var(--line);padding:28px;display:grid;grid-template-columns:.9fr 1.1fr;gap:24px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:grid;gap:7px}.field label{font-weight:700}.field input,.field select{padding:13px 14px;border-radius:13px;border:1px solid var(--line);background:#fff}
+.plan-output{background:linear-gradient(145deg,#0f766e,#164e63);color:#fff;border-radius:28px;padding:25px;min-height:100%}
+.timeline{display:grid;gap:12px}.time-item{display:grid;grid-template-columns:70px 1fr;gap:12px;align-items:start}.time{background:rgba(255,255,255,.14);padding:9px;border-radius:11px;text-align:center}.event{background:rgba(255,255,255,.1);padding:13px;border-radius:14px}.event b{display:block;margin-bottom:4px}.event span{color:rgba(255,255,255,.75);font-size:.88rem}
+.season-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.season{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px}.season h3{margin:10px 0}.season p{color:var(--muted);line-height:1.7}.meter{height:9px;background:#edf1f1;border-radius:99px;overflow:hidden;margin-top:12px}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--teal2),var(--gold))}
+.weather-table{margin-top:20px;overflow:auto}.weather-table table{width:100%;border-collapse:collapse;background:#fff;border-radius:20px;overflow:hidden}.weather-table th,.weather-table td{padding:12px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.budget-wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px}.budget-form,.budget-result{background:#fff;border:1px solid var(--line);border-radius:26px;padding:24px}.budget-result{background:linear-gradient(145deg,#fff,#f6efe4)}.cost{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed var(--line)}.total{font-size:1.5rem;font-weight:800;color:var(--teal)}
+.hotel-filter{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.hotel-filter button{padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}.hotel-filter button.active{background:var(--ink);color:#fff}
+.hotel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.hotel-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px}.hotel-card h4{margin:0 0 6px}.hotel-card p{color:var(--muted)}.price{font-weight:800;color:var(--teal)}
+.reels{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.reel{aspect-ratio:9/16;border-radius:24px;overflow:hidden;position:relative;background-size:cover;background-position:center;box-shadow:var(--shadow)}.reel:before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.65),transparent)}.reel .play{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:2rem}.reel .caption{position:absolute;bottom:15px;right:15px;color:#fff;font-weight:700}
+.compare{overflow:auto}.compare table{width:100%;border-collapse:collapse;background:#fff;border-radius:24px;overflow:hidden}.compare th,.compare td{padding:15px;border-bottom:1px solid var(--line);text-align:center}
+.feedback-box{display:grid;grid-template-columns:.85fr 1.15fr;gap:24px;align-items:center;background:linear-gradient(145deg,#ffffff,#f5faf9);border:1px solid var(--line);border-radius:34px;padding:30px;box-shadow:var(--shadow)}
+.feedback-art{min-height:320px;border-radius:26px;background:linear-gradient(145deg,rgba(15,118,110,.92),rgba(18,43,53,.94));display:grid;place-items:center;color:#fff;text-align:center;padding:25px}
+.feedback-art .emoji{font-size:5rem;margin-bottom:10px}
+.feedback-form{display:grid;gap:14px}
+.feedback-form textarea,.feedback-form input{width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);resize:vertical;min-height:52px}
+.feedback-form textarea{min-height:150px}
+.feedback-form small{color:var(--muted);line-height:1.6}
+.feedback-success{display:none;color:var(--teal);font-weight:700}
+.cta{background:linear-gradient(135deg,rgba(15,118,110,.96),rgba(18,43,53,.97)),url("https://images.unsplash.com/photo-1546412414-e1885259563a?auto=format&fit=crop&w=1500&q=80") center/cover;color:#fff;border-radius:38px;padding:70px 24px;text-align:center;box-shadow:var(--shadow)}
+.cta h2{font-size:clamp(2.2rem,5vw,4rem);margin:0 0 14px;color:#fff!important}
+.cta p{color:rgba(255,255,255,.86);max-width:700px;margin:0 auto 22px;line-height:1.8}
+.cta .btn-light{background:#fff!important;color:var(--teal)!important;border-color:#fff!important;min-width:220px}
+footer{padding:35px 0;color:var(--muted)}.footer{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid var(--line);padding-top:24px}
+.floating{position:fixed;bottom:22px;left:22px;z-index:90;display:flex;flex-direction:column;gap:10px}.float-btn{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.18);border:0;cursor:pointer}.wa{background:#25D366}.ai{background:var(--ink)}
+.modal{position:fixed;inset:0;background:rgba(3,18,24,.55);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}.modal.open{display:flex}.modal-box{background:#fff;border-radius:28px;padding:25px;width:min(520px,100%);box-shadow:var(--shadow)}.modal-head{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:#f1f3f3;width:38px;height:38px;border-radius:12px;cursor:pointer}
+.dark{--paper:#102128;--bg:#0d1b21;--ink:#f7fbfc;--muted:#c2d0d4;--line:rgba(255,255,255,.15)}
+.dark body{background:#102128}
+.dark h1,.dark h2,.dark h3,.dark h4,.dark strong,.dark b,.dark .brand,.dark .section-head h2,.dark .map-info h3,.dark .card h4,.dark .hotel-card h4{color:#f7fbfc!important}
+.dark p,.dark span,.dark label,.dark .section-head p,.dark .card p,.dark .hotel-card p,.dark .distance-note{color:#c2d0d4}
+.dark .nav,.dark .quick,.dark .card,.dark .planner-box,.dark .budget-form,.dark .budget-result,.dark .hotel-card,.dark .season,.dark .weather-table table,.dark .compare table,.dark .modal-box,.dark .map-card,.dark .feedback-box{background:#14282f}
+.dark .btn-light,.dark .pill,.dark .city-tab,.dark .card-actions a,.dark .card-actions button,.dark input,.dark select,.dark textarea,.dark .hotel-filter button{background:#19323a;color:#fff;border-color:rgba(255,255,255,.16)}
+.dark .map-visual{background:linear-gradient(145deg,#18383e,#102b31)}
+.dark .map-shape{fill:#d9cdb9;stroke:#8da6a7}
+.dark .map-sea{fill:#173b43}
+.dark .map-marker text,.dark .map-distance{fill:#f7fbfc}
+.dark .distance-panel{background:rgba(20,40,47,.94);border-color:rgba(255,255,255,.12)}
+.dark .feedback-art{background:linear-gradient(145deg,#0c5c56,#102b35)}
+.dark .cta h2,.dark .cta p{color:#fff!important}
+@media(max-width:950px){
+.navlinks{display:none}.hero-wrap,.map-card,.planner-box,.budget-wrap,.feedback-box{grid-template-columns:1fr}
+.quick-grid{grid-template-columns:repeat(3,1fr)}.landmarks,.hotel-grid{grid-template-columns:1fr 1fr}.reels{grid-template-columns:repeat(2,1fr)}
+.map-visual,.country-map{min-height:470px}.distance-panel{width:170px}
+}
+@media(max-width:640px){
+.container{width:min(94%,1200px)}section{padding:62px 0}.nav{top:7px;padding:10px 12px}.brand{font-size:1.1rem}.logo{width:38px;height:38px}
+.hero{padding-top:100px;min-height:auto}.hero-media{min-height:400px}.hero-overlay{grid-template-columns:1fr;inset:auto 14px 14px}.stat{border-left:0;border-bottom:1px solid var(--line)}
+.country-grid,.landmarks,.hotel-grid,.season-grid,.quick-grid,.form-grid{grid-template-columns:1fr}
+.section-head,.footer{flex-direction:column;align-items:flex-start}.reels{grid-template-columns:1fr 1fr}
+.nav .btn-primary{display:none}.map-card{padding:14px}.map-visual,.country-map{min-height:430px}
+.distance-panel{position:static;width:auto;margin:12px;background:#fff}.map-visual{display:flex;flex-direction:column}.country-map{order:1}.distance-panel{order:2}
+.feedback-box{padding:18px}.feedback-art{min-height:220px}.cta{padding:52px 18px}.cta .btn-light{width:100%}
+.card-actions{flex-direction:column}.floating{left:14px;bottom:14px}.float-btn{width:52px;height:52px}
+}
+@media(max-width:420px){.reels{grid-template-columns:1fr}.hero h1{font-size:2.8rem}.country-card{min-height:340px}.country-map{min-height:370px}.city-tabs{gap:7px}.city-tab{flex:1}.quick{padding:15px}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a href="#" class="brand"><span class="logo">ر</span><span>رحّال</span></a>
+  <div class="navlinks">
+    <a href="#countries">الدول</a><a href="#map">الخريطة</a><a href="#planner">خطط الرحلات</a><a href="#weather">الطقس</a><a href="#hotels">الفنادق</a><a href="#reels">الريلز</a>
+  </div>
+  <div class="nav-actions">
+    <button class="icon-btn" id="darkBtn">◐</button>
+    <a class="btn btn-primary wa-general" href="#">خطّط رحلتك</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container hero-wrap">
+    <div>
+      <span class="badge">✦ مساعدك السياحي الشخصي</span>
+      <h1>رحلتك تبدأ<br><span style="color:var(--teal)">من هنا.</span></h1>
+      <p>اكتشف المعالم، شاهد موقعها على الخريطة، ابنِ خطتك اليومية، اعرف الطقس والتكلفة، ثم اسأل رحّال عن أي تفاصيل بضغطة واحدة.</p>
+      <div class="hero-actions">
+        <a href="#countries" class="btn btn-primary">ابدأ الاستكشاف</a>
+        <button class="btn btn-light" id="openPlanner">جرّب مخطط الرحلة</button>
+      </div>
+    </div>
+    <div class="hero-media">
+      <div class="hero-overlay">
+        <div class="stat"><strong>دولتان</strong><span>في النسخة الأولى</span></div>
+        <div class="stat"><strong>+20 تجربة</strong><span>معالم وفنادق ومسارات</span></div>
+        <div class="stat"><strong>خطة ذكية</strong><span>حسب المدة والميزانية</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="countries">
+<div class="container">
+  <div class="section-head"><div><span class="badge">الوجهات</span><h2>اختر الدولة التي تريد اكتشافها</h2></div><p>تم تصميم كل دولة بنفس الهيكل، بحيث يمكن إضافة دول جديدة لاحقًا بسهولة.</p></div>
+  <div class="country-grid">
+    <article class="country-card uae" data-country="uae"><div class="content"><span class="badge">🇦🇪 الإمارات</span><h3>الإمارات العربية المتحدة</h3><p>مدن عصرية، صحراء، شواطئ وتجارب عائلية.</p></div></article>
+    <article class="country-card ksa" data-country="ksa"><div class="content"><span class="badge">🇸🇦 السعودية</span><h3>المملكة العربية السعودية</h3><p>تاريخ، طبيعة، مدن حديثة وتجارب ثقافية متنوعة.</p></div></article>
+  </div>
+</div>
+</section>
+
+<section id="map">
+<div class="container">
+  <div class="section-head"><div><span class="badge">الدليل التفاعلي</span><h2>اكتشف البلد من خلال الخريطة</h2></div><p>اختر الدولة ثم اضغط على المدينة لمعرفة أهم المعالم والخطة المقترحة.</p></div>
+  <div class="country-switch"><button class="pill active" data-panel="uaePanel">الإمارات</button><button class="pill" data-panel="ksaPanel">السعودية</button></div>
+
+  <div id="uaePanel" class="country-panel active">
+    <div class="quick-grid">
+      <div class="quick"><b>أبوظبي</b><span>العاصمة</span></div><div class="quick"><b>الدرهم AED</b><span>العملة</span></div><div class="quick"><b>نوفمبر–مارس</b><span>أفضل وقت</span></div><div class="quick"><b>دبي وأبوظبي</b><span>المطارات الرئيسية</span></div><div class="quick"><b>971+</b><span>مفتاح الاتصال</span></div>
+    </div>
+    <div class="map-card">
+      <div class="map-visual" aria-label="خريطة الإمارات والمدن والمسافات">
+        <svg class="country-map" viewBox="0 0 760 520" role="img" aria-label="خريطة توضيحية للإمارات">
+          <rect class="map-sea" width="760" height="520"/>
+          <path class="map-shape" d="M120 392 C180 360 250 335 310 290 C370 246 414 214 480 176 C550 136 612 104 686 76 L712 116 C674 148 654 186 630 220 C608 253 582 280 548 302 C508 329 475 359 438 386 C392 420 333 442 268 455 C208 468 157 451 120 420 Z"/>
+          <path class="map-route" d="M170 405 Q280 365 392 315 Q505 250 615 130"/>
+          <path class="map-route" d="M392 315 Q440 285 485 250"/>
+          <path class="map-route" d="M392 315 Q505 320 588 282"/>
+          <path class="map-route" d="M392 315 Q425 375 452 430"/>
+          <g class="map-marker" data-city="abudhabi" transform="translate(170 405)">
+            <circle r="17"/><text x="25" y="7">أبوظبي</text>
+          </g>
+          <g class="map-marker" data-city="dubai" transform="translate(392 315)">
+            <circle r="19"/><text x="25" y="7">دبي</text>
+          </g>
+          <g class="map-marker" data-city="sharjah" transform="translate(485 250)">
+            <circle r="17"/><text x="24" y="7">الشارقة</text>
+          </g>
+          <g class="map-marker" data-city="sharjah" transform="translate(588 282)">
+            <circle r="15"/><text x="22" y="7">الفجيرة</text>
+          </g>
+          <g class="map-marker" data-city="sharjah" transform="translate(615 130)">
+            <circle r="15"/><text x="-85" y="-10">رأس الخيمة</text>
+          </g>
+          <g class="map-marker" data-city="abudhabi" transform="translate(452 430)">
+            <circle r="15"/><text x="22" y="7">العين</text>
+          </g>
+          <text class="map-distance" x="265" y="350">142 كم</text>
+          <text class="map-distance" x="430" y="278">30 كم</text>
+          <text class="map-distance" x="485" y="315">106 كم</text>
+          <text class="map-distance" x="505" y="205">128 كم</text>
+          <text class="map-distance" x="410" y="390">120 كم</text>
+        </svg>
+        <div class="distance-panel">
+          <h4>المسافات من دبي</h4>
+          <div class="distance-item"><span>أبوظبي</span><b>142 كم</b></div>
+          <div class="distance-item"><span>الشارقة</span><b>30 كم</b></div>
+          <div class="distance-item"><span>الفجيرة</span><b>106 كم</b></div>
+          <div class="distance-item"><span>رأس الخيمة</span><b>128 كم</b></div>
+          <div class="distance-item"><span>العين</span><b>120 كم</b></div>
+          <div class="distance-note">المسافات تقريبية بالسيارة وقد تختلف حسب نقطة الانطلاق والطريق.</div>
+        </div>
+      </div>
+      <div class="map-info">
+        <span class="tag">خريطة الرحلة</span><h3 id="mapTitle">دبي</h3><p id="mapText">مدينة مثالية للتسوق، المعالم الحديثة، الشواطئ والتجارب العائلية.</p>
+        <div class="city-tabs"><button class="city-tab active" data-city="dubai">دبي</button><button class="city-tab" data-city="abudhabi">أبوظبي</button><button class="city-tab" data-city="sharjah">الشارقة</button></div>
+        <button class="btn btn-primary ask-city" data-name="دبي">اسأل رحّال عن دبي</button>
+      </div>
+    </div>
+    <div class="landmarks" id="uaeLandmarks"></div>
+  </div>
+
+  <div id="ksaPanel" class="country-panel">
+    <div class="quick-grid">
+      <div class="quick"><b>الرياض</b><span>العاصمة</span></div><div class="quick"><b>الريال SAR</b><span>العملة</span></div><div class="quick"><b>أكتوبر–مارس</b><span>أفضل وقت</span></div><div class="quick"><b>الرياض وجدة</b><span>المطارات الرئيسية</span></div><div class="quick"><b>966+</b><span>مفتاح الاتصال</span></div>
+    </div>
+    <div class="map-card">
+      <div class="map-visual" aria-label="خريطة السعودية والمدن والمسافات">
+        <svg class="country-map" viewBox="0 0 760 520" role="img" aria-label="خريطة توضيحية للسعودية">
+          <rect class="map-sea" width="760" height="520"/>
+          <path class="map-shape" d="M212 78 L422 63 L608 128 L662 242 L617 388 L490 466 L327 451 L195 350 L143 224 Z"/>
+          <path class="map-route" d="M420 260 Q310 280 225 345"/>
+          <path class="map-route" d="M420 260 Q340 195 270 135"/>
+          <path class="map-route" d="M420 260 Q510 250 575 230"/>
+          <g class="map-marker" data-ksa="riyadh" transform="translate(420 260)">
+            <circle r="19"/><text x="25" y="7">الرياض</text>
+          </g>
+          <g class="map-marker" data-ksa="jeddah" transform="translate(225 345)">
+            <circle r="17"/><text x="-55" y="35">جدة</text>
+          </g>
+          <g class="map-marker" data-ksa="alula" transform="translate(270 135)">
+            <circle r="17"/><text x="-55" y="-15">العلا</text>
+          </g>
+          <g class="map-marker" data-ksa="riyadh" transform="translate(575 230)">
+            <circle r="15"/><text x="20" y="7">الدمام</text>
+          </g>
+          <text class="map-distance" x="295" y="300">950 كم</text>
+          <text class="map-distance" x="325" y="190">1,060 كم</text>
+          <text class="map-distance" x="495" y="242">410 كم</text>
+        </svg>
+        <div class="distance-panel">
+          <h4>المسافات من الرياض</h4>
+          <div class="distance-item"><span>جدة</span><b>950 كم</b></div>
+          <div class="distance-item"><span>العلا</span><b>1,060 كم</b></div>
+          <div class="distance-item"><span>الدمام</span><b>410 كم</b></div>
+          <div class="distance-note">المسافات تقريبية بالسيارة وقد تختلف حسب الطريق ونقطة الوصول.</div>
+        </div>
+      </div>
+      <div class="map-info">
+        <span class="tag">خريطة الرحلة</span><h3 id="ksaMapTitle">الرياض</h3><p id="ksaMapText">العاصمة الحديثة مع معالم ثقافية وتجارب تسوق ومطاعم متنوعة.</p>
+        <div class="city-tabs"><button class="city-tab active" data-ksa="riyadh">الرياض</button><button class="city-tab" data-ksa="jeddah">جدة</button><button class="city-tab" data-ksa="alula">العلا</button></div>
+        <button class="btn btn-primary ask-city" data-name="الرياض">اسأل رحّال عن الرياض</button>
+      </div>
+    </div>
+    <div class="landmarks" id="ksaLandmarks"></div>
+  </div>
+</div>
+</section>
+
+<section id="planner" class="planner">
+<div class="container">
+  <div class="section-head"><div><span class="badge">AI Trip Planner</span><h2>ابنِ خطة رحلتك في ثوانٍ</h2></div><p>نسخة تجريبية تعمل بناءً على الدولة، عدد الأيام، نوع الرحلة والميزانية.</p></div>
+  <div class="planner-box">
+    <div>
+      <div class="form-grid">
+        <div class="field"><label>الدولة</label><select id="planCountry"><option>الإمارات</option><option>السعودية</option></select></div>
+        <div class="field"><label>عدد الأيام</label><input id="days" type="number" min="1" max="14" value="3"></div>
+        <div class="field"><label>نوع الرحلة</label><select id="tripType"><option>عائلية</option><option>مغامرات</option><option>استرخاء</option><option>تسوق</option></select></div>
+        <div class="field"><label>الميزانية</label><select id="budgetLevel"><option>اقتصادية</option><option>متوسطة</option><option>فاخرة</option></select></div>
+      </div>
+      <button class="btn btn-primary" id="generatePlan" style="margin-top:18px;width:100%">أنشئ خطتي</button>
+    </div>
+    <div class="plan-output">
+      <span class="tag" style="background:rgba(255,255,255,.15);color:#fff">خطة مقترحة</span>
+      <h3 id="planTitle">3 أيام في الإمارات</h3>
+      <div class="timeline" id="planTimeline"></div>
+      <button class="btn btn-light ask-plan" style="margin-top:18px;width:100%">اسأل رحّال عن هذه الخطة</button>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="weather">
+<div class="container">
+  <div class="section-head"><div><span class="badge">الطقس طوال العام</span><h2>اختَر الموسم المناسب لرحلتك</h2></div><p>عرض مبسط للفصول ومتوسطات تقريبية للاستخدام الإرشادي داخل النموذج.</p></div>
+  <div class="season-grid">
+    <div class="season"><div>❄️</div><h3>الشتاء</h3><p>نوفمبر إلى فبراير. أفضل وقت للأنشطة الخارجية والجولات.</p><div class="meter"><i style="width:95%"></i></div></div>
+    <div class="season"><div>🌤️</div><h3>الربيع</h3><p>مارس وأبريل. جو لطيف نهارًا ودافئ مساءً.</p><div class="meter"><i style="width:82%"></i></div></div>
+    <div class="season"><div>☀️</div><h3>الصيف</h3><p>مايو إلى سبتمبر. حرارة مرتفعة، والأنشطة الداخلية أفضل.</p><div class="meter"><i style="width:38%"></i></div></div>
+    <div class="season"><div>🍂</div><h3>الخريف</h3><p>أكتوبر. بداية تحسن الجو وعودة الأنشطة الخارجية.</p><div class="meter"><i style="width:72%"></i></div></div>
+  </div>
+  <div class="weather-table">
+    <table><thead><tr><th>الشهر</th><th>الإمارات</th><th>السعودية</th><th>التقييم</th></tr></thead>
+    <tbody>
+      <tr><td>يناير</td><td>24°</td><td>21°</td><td>⭐⭐⭐⭐⭐</td></tr><tr><td>مارس</td><td>29°</td><td>27°</td><td>⭐⭐⭐⭐</td></tr>
+      <tr><td>يونيو</td><td>40°</td><td>41°</td><td>⭐⭐</td></tr><tr><td>أغسطس</td><td>43°</td><td>43°</td><td>⭐</td></tr>
+      <tr><td>أكتوبر</td><td>35°</td><td>34°</td><td>⭐⭐⭐⭐</td></tr><tr><td>ديسمبر</td><td>26°</td><td>23°</td><td>⭐⭐⭐⭐⭐</td></tr>
+    </tbody></table>
+  </div>
+</div>
+</section>
+
+<section id="budget">
+<div class="container">
+  <div class="section-head"><div><span class="badge">حاسبة الميزانية</span><h2>اعرف تكلفة رحلتك التقريبية</h2></div></div>
+  <div class="budget-wrap">
+    <div class="budget-form">
+      <div class="form-grid">
+        <div class="field"><label>عدد الأشخاص</label><input id="people" type="number" value="2" min="1"></div>
+        <div class="field"><label>عدد الأيام</label><input id="budgetDays" type="number" value="4" min="1"></div>
+        <div class="field"><label>نوع الفندق</label><select id="hotelLevel"><option value="250">3 نجوم</option><option value="500">4 نجوم</option><option value="900">5 نجوم</option></select></div>
+        <div class="field"><label>النقل</label><select id="transport"><option value="80">مواصلات عامة</option><option value="180">سيارة اقتصادية</option><option value="350">سيارة فاخرة</option></select></div>
+      </div>
+      <button class="btn btn-primary" id="calcBudget" style="width:100%;margin-top:18px">احسب التكلفة</button>
+    </div>
+    <div class="budget-result">
+      <div class="cost"><span>الفندق</span><b id="hotelCost">2000 AED</b></div>
+      <div class="cost"><span>النقل</span><b id="transportCost">720 AED</b></div>
+      <div class="cost"><span>المطاعم والأنشطة</span><b id="activityCost">1600 AED</b></div>
+      <div class="cost total"><span>الإجمالي التقريبي</span><b id="totalCost">4320 AED</b></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="hotels">
+<div class="container">
+  <div class="section-head"><div><span class="badge">فنادق مقترحة</span><h2>اختَر حسب ميزانيتك</h2></div></div>
+  <div class="hotel-filter"><button class="active" data-filter="all">الكل</button><button data-filter="budget">اقتصادي</button><button data-filter="mid">متوسط</button><button data-filter="luxury">فاخر</button></div>
+  <div class="hotel-grid">
+    <div class="hotel-card" data-level="budget"><h4>Rove Downtown</h4><p>دبي — موقع عملي وقريب من وسط المدينة.</p><div class="price">ابتداءً من 350 AED</div></div>
+    <div class="hotel-card" data-level="mid"><h4>Pullman Sharjah</h4><p>الشارقة — خيار عصري مناسب للعائلات.</p><div class="price">ابتداءً من 480 AED</div></div>
+    <div class="hotel-card" data-level="luxury"><h4>Atlantis The Royal</h4><p>دبي — إقامة شاطئية فاخرة.</p><div class="price">ابتداءً من 2500 AED</div></div>
+    <div class="hotel-card" data-level="budget"><h4>Centro Olaya</h4><p>الرياض — قيمة جيدة وموقع مركزي.</p><div class="price">ابتداءً من 300 SAR</div></div>
+    <div class="hotel-card" data-level="mid"><h4>Shangri-La Jeddah</h4><p>جدة — إطلالة بحرية وموقع ممتاز.</p><div class="price">ابتداءً من 850 SAR</div></div>
+    <div class="hotel-card" data-level="luxury"><h4>Banyan Tree AlUla</h4><p>العلا — تجربة صحراوية فاخرة.</p><div class="price">ابتداءً من 3000 SAR</div></div>
+  </div>
+</div>
+</section>
+
+<section id="reels">
+<div class="container">
+  <div class="section-head"><div><span class="badge">مشاهد سريعة</span><h2>ريلز ومقتطفات من الوجهات</h2></div><p>يمكن لاحقًا استبدال هذه البطاقات بفيديوهات MP4 أو YouTube أو Vimeo أو Instagram Embeds.</p></div>
+  <div class="reels">
+    <div class="reel" style="background-image:url('https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=700&q=80')"><div class="play">▶</div><div class="caption">دبي في 30 ثانية</div></div>
+    <div class="reel" style="background-image:url('https://images.unsplash.com/photo-1512632578888-169bbbc64f33?auto=format&fit=crop&w=700&q=80')"><div class="play">▶</div><div class="caption">أبوظبي</div></div>
+    <div class="reel" style="background-image:url('https://images.unsplash.com/photo-1578895101408-1a36b834405b?auto=format&fit=crop&w=700&q=80')"><div class="play">▶</div><div class="caption">الرياض</div></div>
+    <div class="reel" style="background-image:url('https://images.unsplash.com/photo-1586724237569-f3d0c1dee8c6?auto=format&fit=crop&w=700&q=80')"><div class="play">▶</div><div class="caption">العلا</div></div>
+  </div>
+</div>
+</section>
+
+<section>
+<div class="container">
+  <div class="section-head"><div><span class="badge">قارن الوجهات</span><h2>أي مدينة تناسبك أكثر؟</h2></div></div>
+  <div class="compare"><table><thead><tr><th>المدينة</th><th>التسوق</th><th>الطبيعة</th><th>الأطفال</th><th>البحر</th><th>الثقافة</th></tr></thead>
+  <tbody><tr><td>دبي</td><td>⭐⭐⭐⭐⭐</td><td>⭐⭐⭐</td><td>⭐⭐⭐⭐</td><td>⭐⭐⭐⭐</td><td>⭐⭐⭐</td></tr>
+  <tr><td>أبوظبي</td><td>⭐⭐⭐⭐</td><td>⭐⭐⭐⭐</td><td>⭐⭐⭐⭐⭐</td><td>⭐⭐⭐⭐</td><td>⭐⭐⭐⭐⭐</td></tr>
+  <tr><td>الرياض</td><td>⭐⭐⭐⭐</td><td>⭐⭐⭐</td><td>⭐⭐⭐⭐</td><td>—</td><td>⭐⭐⭐⭐</td></tr>
+  <tr><td>العلا</td><td>⭐⭐</td><td>⭐⭐⭐⭐⭐</td><td>⭐⭐⭐</td><td>—</td><td>⭐⭐⭐⭐⭐</td></tr></tbody></table></div>
+</div>
+</section>
+
+
+<section id="feedback">
+<div class="container">
+  <div class="section-head">
+    <div><span class="badge">شاركنا رأيك</span><h2>ساعدنا نطوّر رحّال</h2></div>
+    <p>رأيك واقتراحاتك وأفكارك للمحتوى تساعدنا على تحسين الموقع وتقديم تجربة أفضل.</p>
+  </div>
+  <div class="feedback-box">
+    <div class="feedback-art">
+      <div>
+        <div class="emoji">💬</div>
+        <h3>كل فكرة تفرق معنا</h3>
+        <p style="color:rgba(255,255,255,.82)">ملاحظة بسيطة منك قد تصبح الميزة القادمة في رحّال.</p>
+      </div>
+    </div>
+    <div class="feedback-form">
+      <div class="field">
+        <label for="feedbackName">الاسم — اختياري</label>
+        <input id="feedbackName" type="text" placeholder="اكتب اسمك">
+      </div>
+      <div class="field">
+        <label for="feedbackType">نوع الرسالة</label>
+        <select id="feedbackType">
+          <option>رأي عام في الموقع</option>
+          <option>اقتراح لتطوير المحتوى</option>
+          <option>اقتراح ميزة جديدة</option>
+          <option>ملاحظة أو مشكلة</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="feedbackText">اكتب تعليقك أو اقتراحك</label>
+        <textarea id="feedbackText" placeholder="مثلاً: أتمنى إضافة قسم للرحلات العائلية الاقتصادية..."></textarea>
+      </div>
+      <small>عند الضغط على الإرسال سيفتح واتساب برسالة جاهزة تحتوي على تعليقك.</small>
+      <button class="btn btn-primary" id="sendFeedback" type="button">إرسال التعليق والاقتراح عبر واتساب</button>
+      <div class="feedback-success" id="feedbackSuccess">تم تجهيز رسالتك لواتساب.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section>
+<div class="container"><div class="cta"><h2>جاهز تبدأ رحلتك؟</h2><p>أرسل لنا الدولة، عدد الأيام والميزانية وسنساعدك في اختيار خطة مناسبة لك.</p><a href="#" class="btn btn-light wa-general">ابدأ التخطيط عبر واتساب</a></div></div>
+</section>
+
+<footer><div class="container footer"><div class="brand"><span class="logo">ر</span><span>رحّال</span></div><div>© 2026 رحّال — نموذج أولي قابل للتطوير</div></div></footer>
+
+<div class="floating">
+  <button class="float-btn ai" id="aiBtn">AI</button>
+  <a class="float-btn wa wa-general" href="#">✆</a>
+</div>
+
+<div class="modal" id="aiModal">
+  <div class="modal-box">
+    <div class="modal-head"><h3>اسأل رحّال</h3><button class="close" id="closeModal">✕</button></div>
+    <p style="color:var(--muted)">هذا نموذج واجهة تجريبية. اكتب سؤالك وسيتم تحويله إلى واتساب.</p>
+    <div class="field"><label>سؤالك</label><input id="aiQuestion" placeholder="مثلاً: أريد خطة 4 أيام في دبي"></div>
+    <button class="btn btn-primary" id="sendAI" style="width:100%;margin-top:15px">إرسال إلى واتساب</button>
+  </div>
+</div>
+
+<script>
+const WHATSAPP_NUMBER="971500000000";
+function waLink(message){return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`}
+document.querySelectorAll(".wa-general").forEach(a=>{a.href=waLink("مرحبًا رحّال، أريد المساعدة في تخطيط رحلة.");a.target="_blank"})
+
+const cityData={
+dubai:{title:"دبي",text:"مدينة مثالية للتسوق، المعالم الحديثة، الشواطئ والتجارب العائلية.",items:[
+["برج خليفة","https://images.unsplash.com/photo-1582672060674-bc2bd808a8b5?auto=format&fit=crop&w=900&q=80","3 ساعات","قبل الغروب","Burj Khalifa"],
+["متحف المستقبل","https://images.unsplash.com/photo-1528702748617-c64d49f918af?auto=format&fit=crop&w=900&q=80","2 ساعة","صباحًا","Museum of the Future Dubai"],
+["نخلة جميرا","https://images.unsplash.com/photo-1549944850-84e00be4203b?auto=format&fit=crop&w=900&q=80","4 ساعات","الغروب","Palm Jumeirah Dubai"]]},
+abudhabi:{title:"أبوظبي",text:"ثقافة، شواطئ، متاحف وتجارب عائلية في العاصمة.",items:[
+["جامع الشيخ زايد","https://images.unsplash.com/photo-1512632578888-169bbbc64f33?auto=format&fit=crop&w=900&q=80","2 ساعة","قبل الغروب","Sheikh Zayed Grand Mosque"],
+["اللوفر أبوظبي","https://images.unsplash.com/photo-1564399579883-451a5d44ec08?auto=format&fit=crop&w=900&q=80","3 ساعات","صباحًا","Louvre Abu Dhabi"],
+["جزيرة ياس","https://images.unsplash.com/photo-1606152536277-5aa1fd33e150?auto=format&fit=crop&w=900&q=80","يوم كامل","صباحًا","Yas Island Abu Dhabi"]]},
+sharjah:{title:"الشارقة",text:"مدينة مناسبة للعائلات، المتاحف، الأسواق والواجهات البحرية.",items:[
+["قلب الشارقة","https://images.unsplash.com/photo-1625731226721-b4d51ae63a83?auto=format&fit=crop&w=900&q=80","2 ساعة","العصر","Heart of Sharjah"],
+["واجهة المجاز","https://images.unsplash.com/photo-1577702312706-e23ff063064f?auto=format&fit=crop&w=900&q=80","2 ساعة","المساء","Al Majaz Waterfront"],
+["أكواريوم الشارقة","https://images.unsplash.com/photo-1559827260-dc66d52bef19?auto=format&fit=crop&w=900&q=80","2 ساعة","الظهر","Sharjah Aquarium"]]}
+};
+const ksaData={
+riyadh:{title:"الرياض",text:"العاصمة الحديثة مع معالم ثقافية وتجارب تسوق ومطاعم متنوعة.",items:[
+["الدرعية","https://images.unsplash.com/photo-1591604466107-ec97de577aff?auto=format&fit=crop&w=900&q=80","3 ساعات","العصر","Diriyah Riyadh"],
+["برج المملكة","https://images.unsplash.com/photo-1578895101408-1a36b834405b?auto=format&fit=crop&w=900&q=80","2 ساعة","المساء","Kingdom Centre Riyadh"],
+["بوليفارد رياض سيتي","https://images.unsplash.com/photo-1600508774634-4e11d34730e2?auto=format&fit=crop&w=900&q=80","4 ساعات","المساء","Boulevard Riyadh City"]]},
+jeddah:{title:"جدة",text:"واجهة بحرية، أحياء تاريخية ومطاعم وتجارب على البحر الأحمر.",items:[
+["جدة التاريخية","https://images.unsplash.com/photo-1590020061211-9d7988bb4c11?auto=format&fit=crop&w=900&q=80","3 ساعات","العصر","Al Balad Jeddah"],
+["كورنيش جدة","https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=900&q=80","3 ساعات","الغروب","Jeddah Corniche"],
+["واجهة جدة البحرية","https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80","4 ساعات","المساء","Jeddah Waterfront"]]},
+alula:{title:"العلا",text:"تجربة طبيعية وتاريخية فريدة بين الصخور والآثار والصحراء.",items:[
+["الحِجر","https://images.unsplash.com/photo-1586724237569-f3d0c1dee8c6?auto=format&fit=crop&w=900&q=80","4 ساعات","صباحًا","Hegra AlUla"],
+["جبل الفيل","https://images.unsplash.com/photo-1579606032821-4e6161c81bd3?auto=format&fit=crop&w=900&q=80","2 ساعة","الغروب","Elephant Rock AlUla"],
+["البلدة القديمة","https://images.unsplash.com/photo-1614090699960-b4c81be49f3c?auto=format&fit=crop&w=900&q=80","3 ساعات","المساء","AlUla Old Town"]]}
+};
+
+function renderCards(target,data){
+ const el=document.getElementById(target);el.innerHTML="";
+ data.items.forEach(x=>el.innerHTML+=`<article class="card"><img src="${x[1]}" alt="${x[0]}"><div class="card-body"><span class="tag">معلم مقترح</span><h4>${x[0]}</h4><p>تجربة مختارة ضمن خطة رحّال السياحية.</p><div class="meta"><span>⏱ ${x[2]}</span><span>☀ ${x[3]}</span><span>👨‍👩‍👧 مناسب للعائلات</span></div><div class="card-actions"><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x[4])}">📍 الموقع</a><button class="ask" onclick="askPlace('${x[0]}')">اسألني</button></div></div></article>`);
+}
+function setCity(key){
+ const d=cityData[key];document.getElementById("mapTitle").textContent=d.title;document.getElementById("mapText").textContent=d.text;
+ document.querySelector("#uaePanel .ask-city").dataset.name=d.title;document.querySelector("#uaePanel .ask-city").textContent=`اسأل رحّال عن ${d.title}`;
+ renderCards("uaeLandmarks",d);
+}
+function setKsa(key){
+ const d=ksaData[key];document.getElementById("ksaMapTitle").textContent=d.title;document.getElementById("ksaMapText").textContent=d.text;
+ document.querySelector("#ksaPanel .ask-city").dataset.name=d.title;document.querySelector("#ksaPanel .ask-city").textContent=`اسأل رحّال عن ${d.title}`;
+ renderCards("ksaLandmarks",d);
+}
+function askPlace(name){window.open(waLink(`مرحبًا رحّال، أريد الاستفسار عن ${name}.`),"_blank")}
+document.querySelectorAll(".ask-city").forEach(b=>b.onclick=()=>askPlace(b.dataset.name))
+document.querySelectorAll("[data-city]").forEach(b=>b.addEventListener("click",()=>{setCity(b.dataset.city);document.querySelectorAll("#uaePanel .city-tab").forEach(x=>x.classList.toggle("active",x.dataset.city===b.dataset.city))}))
+document.querySelectorAll("[data-ksa]").forEach(b=>b.addEventListener("click",()=>{setKsa(b.dataset.ksa);document.querySelectorAll("#ksaPanel .city-tab").forEach(x=>x.classList.toggle("active",x.dataset.ksa===b.dataset.ksa))}))
+document.querySelectorAll(".pill").forEach(p=>p.onclick=()=>{document.querySelectorAll(".pill").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".country-panel").forEach(x=>x.classList.remove("active"));p.classList.add("active");document.getElementById(p.dataset.panel).classList.add("active")})
+document.querySelectorAll(".country-card").forEach(c=>c.onclick=()=>{document.querySelectorAll(".pill").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".country-panel").forEach(x=>x.classList.remove("active"));const id=c.dataset.country==="uae"?"uaePanel":"ksaPanel";document.getElementById(id).classList.add("active");document.querySelector(`[data-panel="${id}"]`).classList.add("active");document.getElementById("map").scrollIntoView()})
+
+function createPlan(){
+ const country=document.getElementById("planCountry").value, days=+document.getElementById("days").value, type=document.getElementById("tripType").value;
+ document.getElementById("planTitle").textContent=`${days} أيام في ${country} — رحلة ${type}`;
+ const uae=["وسط دبي وبرج خليفة","دبي القديمة والصحراء","أبوظبي والجامع واللوفر","الشارقة والمتاحف","نخلة جميرا والمارينا"];
+ const ksa=["الرياض والدرعية","بوليفارد الرياض","جدة التاريخية","كورنيش جدة","العلا والحِجر","جبل الفيل"];
+ const arr=country==="الإمارات"?uae:ksa, out=document.getElementById("planTimeline");out.innerHTML="";
+ for(let i=0;i<days;i++){out.innerHTML+=`<div class="time-item"><div class="time">اليوم ${i+1}</div><div class="event"><b>${arr[i%arr.length]}</b><span>صباحًا: جولة رئيسية — عصرًا: استراحة ومطعم — مساءً: تجربة خفيفة.</span><button class="btn btn-light" style="margin-top:10px;padding:8px 12px" onclick="window.open(waLink('مرحبًا رحّال، أريد الاستفسار عن خطة اليوم ${i+1} في ${country}.'),'_blank')">اسألني عن هذا اليوم</button></div></div>`}
+}
+document.getElementById("generatePlan").onclick=createPlan;document.querySelector(".ask-plan").onclick=()=>window.open(waLink(`مرحبًا رحّال، أريد الاستفسار عن الخطة المقترحة.`),"_blank")
+
+function calcBudget(){
+ const p=+people.value,d=+budgetDays.value,h=+hotelLevel.value,t=+transport.value;
+ const hc=h*d,tc=t*d,ac=200*p*d,total=hc+tc+ac;
+ hotelCost.textContent=`${hc} AED`;transportCost.textContent=`${tc} AED`;activityCost.textContent=`${ac} AED`;totalCost.textContent=`${total} AED`;
+}
+document.getElementById("calcBudget").onclick=calcBudget;
+document.querySelectorAll(".hotel-filter button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".hotel-filter button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll(".hotel-card").forEach(c=>c.style.display=(b.dataset.filter==="all"||c.dataset.level===b.dataset.filter)?"block":"none")})
+
+sendFeedback.onclick=()=>{
+  const name=feedbackName.value.trim();
+  const type=feedbackType.value;
+  const text=feedbackText.value.trim();
+  if(!text){
+    feedbackText.focus();
+    feedbackText.placeholder="اكتب تعليقك أولًا حتى نرسله عبر واتساب";
+    return;
+  }
+  const intro=name?`أنا ${name}. `:"";
+  const message=`مرحبًا رحّال، ${intro}لدي ${type}: ${text}`;
+  feedbackSuccess.style.display="block";
+  window.open(waLink(message),"_blank");
+};
+
+darkBtn.onclick=()=>document.body.classList.toggle("dark");
+openPlanner.onclick=()=>document.getElementById("planner").scrollIntoView();
+aiBtn.onclick=()=>aiModal.classList.add("open");closeModal.onclick=()=>aiModal.classList.remove("open");aiModal.onclick=e=>{if(e.target===aiModal)aiModal.classList.remove("open")}
+sendAI.onclick=()=>{const q=aiQuestion.value.trim()||"أريد المساعدة في تخطيط رحلة.";window.open(waLink(`مرحبًا رحّال، ${q}`),"_blank")}
+setCity("dubai");setKsa("riyadh");createPlan();calcBudget();
+</script>
+</body>
+</html>
